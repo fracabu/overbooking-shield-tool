@@ -1,201 +1,199 @@
-# 🛡️ Overbooking Shield
+# Overbooking Shield
 
-**Strumento di sicurezza difensiva per rilevare sovrapposizioni di prenotazioni tra più canali.**
+**Defensive security tool for detecting booking overlaps across multiple channels**
 
-Overbooking Shield è un'applicazione web progettata per aiutare host e gestori di proprietà a prevenire overbooking analizzando i calendari iCal da diverse piattaforme (Airbnb, Booking.com, siti personali) e identificando conflitti di prenotazione.
-
-## ✨ Caratteristiche
-
-### 🔒 Privacy e Sicurezza
-- **100% Privacy**: I dati dei calendari vengono elaborati localmente
-- **Nessun tracciamento**: Zero invio di dati a server esterni  
-- **GDPR Compliant**: Conforme alle normative sulla privacy
-- **Sicurezza SSL**: Gestione sicura delle connessioni HTTPS
-
-### 📅 Gestione Calendari
-- **Multi-piattaforma**: Supporto per Airbnb, Booking.com e siti personali
-- **Rilevamento automatico**: Identifica automaticamente la piattaforma dal URL
-- **Visualizzazione avanzata**: Calendario interattivo con vista mensile, settimanale e agenda
-- **Codifica colori**: Eventi distinti per ogni piattaforma
-
-### 🎯 Rilevamento Conflitti
-- **Algoritmo avanzato**: Utilizza `date-fns` per il confronto preciso degli intervalli
-- **Alerting in tempo reale**: Notifiche immediate sui conflitti rilevati
-- **Dettagli completi**: Informazioni dettagliate su ogni sovrapposizione
-
-### 🎨 Interfaccia Utente
-- **Design moderno**: Interfaccia pulita con Tailwind CSS
-- **Modalità scura/chiara**: Toggle tra temi per comfort visivo
-- **Localizzazione italiana**: Interfaccia completamente in italiano
-- **Responsive**: Ottimizzata per desktop e mobile
-- **Autenticazione**: Sistema demo con credenziali di accesso
-
-## 🚀 Installazione e Configurazione
-
-### Prerequisiti
-- **Node.js** (versione 20.x o superiore)
-- **npm** (incluso con Node.js)
-
-### Installazione
-```bash
-# Clona il repository
-git clone https://github.com/your-username/overbooking-shield-tool.git
-cd overbooking-shield-tool
-
-# Installa le dipendenze
-npm install
-```
-
-## 🏃‍♂️ Avvio dell'Applicazione
-
-### Opzione 1: Avvio Completo
-```bash
-# Terminal 1: Avvia il backend
-npm run dev:server
-
-# Terminal 2: Avvia il frontend  
-npm run dev
-```
-
-### Opzione 2: Comandi Separati
-```bash
-# Backend (porta 5005)
-npm run dev:server
-
-# Frontend (porta dinamica, solitamente 5173+)
-npm run dev
-```
-
-L'applicazione sarà disponibile su `http://localhost:[porta-frontend]`
-
-## 🔐 Accesso Demo
-
-Per accedere all'applicazione utilizza le credenziali demo:
-- **Username**: `demo`
-- **Password**: `demo123`
-
-## 📖 Come Usare
-
-### 1. Accesso
-- Apri l'applicazione nel browser
-- Inserisci le credenziali demo
-- Clicca su "Accedi al Sistema"
-
-### 2. Configurazione Calendari
-- Nella sezione "Collegamenti Calendari"
-- Inserisci gli URL dei calendari iCal (.ics) delle tue piattaforme
-- Usa "Aggiungi Canale" per più calendari
-- Clicca "Controlla Sovrapposizioni"
-
-### 3. Analisi Risultati
-- **Riepilogo**: Statistiche generali sui calendari processati
-- **Alerting**: Notifiche rosse per conflitti rilevati
-- **Calendario visivo**: Vista aggregata di tutti gli eventi
-- **Statistiche**: Conteggi eventi per piattaforma
-
-## 🏗️ Architettura
-
-### Frontend (React + TypeScript + Vite)
-```
-src/
-├── App.tsx                    # Componente principale con autenticazione
-├── App.jsx                    # Versione legacy semplificata
-├── components/
-│   ├── CalendarView.tsx       # Visualizzazione calendario avanzata
-│   └── CalendarView.jsx       # Versione legacy
-├── main.tsx                   # Entry point
-└── index.css                  # Stili globali
-```
-
-### Backend (Express.js + Node.js)
-```
-server.js                      # Server API con parsing iCal
-```
-
-## 🛠️ Tecnologie Utilizzate
-
-### Frontend
-- **React 18**: Framework UI moderno
-- **TypeScript**: Tipizzazione statica
-- **Vite**: Build tool veloce
-- **Tailwind CSS**: Framework CSS utility-first
-- **Lucide React**: Libreria icone
-- **React Big Calendar**: Componente calendario
-- **Axios**: Client HTTP
-
-### Backend  
-- **Express.js**: Framework web minimalista
-- **Node-iCal**: Parser per file iCal
-- **Date-fns**: Libreria per gestione date
-- **CORS**: Gestione cross-origin requests
-
-### DevOps
-- **ESLint**: Linting per qualità del codice
-- **TypeScript**: Controllo tipi statici
-- **PostCSS**: Processamento CSS
-
-## 🔧 Scripts Disponibili
-
-```bash
-# Sviluppo frontend
-npm run dev              # Avvia server sviluppo Vite
-npm run build           # Build produzione
-npm run preview         # Preview build produzione
-npm run lint            # Linting codice
-
-# Sviluppo backend
-npm run dev:server      # Avvia server Express
-```
-
-## 🎨 Personalizzazione
-
-### Temi e Colori
-- **Modalità scura**: Automatica con persistenza localStorage
-- **Colori piattaforme**:
-  - 🔴 Airbnb: Rosso (#FF5A5F)
-  - 🔵 Booking.com: Blu (#003580)
-  - 🟢 Siti personali: Verde (#10B981)
-
-### Configurazione Calendario
-- **Localizzazione**: Italiana (date, giorni, mesi)
-- **Viste**: Mese, Settimana, Giorno, Agenda
-- **Icone piattaforme**: A, B, P per identificazione rapida
-
-## 🐛 Risoluzione Problemi
-
-### Backend non si avvia
-```bash
-# Verifica se porta 5005 è in uso
-netstat -ano | findstr :5005
-
-# Termina processo se necessario
-taskkill /PID [PID_NUMBER] /F
-```
-
-### Errori SSL
-Il backend ignora automaticamente gli errori certificati SSL per compatibilità con calendari esterni.
-
-### Calendari non si caricano
-- Verifica URL iCal sia accessibile pubblicamente
-- Controlla logs console browser per errori CORS
-- Assicurati che il server backend sia avviato
-
-## 🤝 Contribuire
-
-1. Fork del progetto
-2. Crea feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit modifiche (`git commit -m 'Add some AmazingFeature'`)
-4. Push al branch (`git push origin feature/AmazingFeature`)
-5. Apri Pull Request
-
-## 📝 Licenza
-
-Questo progetto è un tool di sicurezza difensiva per uso personale e aziendale.
-
-## 🏠 Made by hosts, for hosts
-
-*Sviluppato da host per host con l'obiettivo di semplificare la gestione delle prenotazioni multi-piattaforma.*
+[English](#english) | [Italiano](#italiano)
 
 ---
 
-**⚠️ Nota di Sicurezza**: Questo è uno strumento di sicurezza difensiva progettato esclusivamente per aiutare nella rilevazione di conflitti di prenotazione. Non utilizzare per scopi malevoli.
+## English
+
+### Overview
+
+Overbooking Shield is a web application designed to help hosts and property managers prevent overbooking by analyzing iCal calendars from various platforms (Airbnb, Booking.com, personal websites) and identifying booking conflicts in real-time.
+
+### Key Features
+
+- **100% Privacy** - Calendar data processed locally, zero data sent to external servers
+- **Multi-Platform Support** - Airbnb, Booking.com, and personal website calendars
+- **Auto-Detection** - Automatically identifies platform from URL
+- **Advanced Calendar View** - Interactive calendar with month, week, and agenda views
+- **Real-Time Alerting** - Immediate notifications on detected conflicts
+- **Dark/Light Mode** - Theme toggle with localStorage persistence
+- **Italian Localization** - Full Italian interface support
+
+### Tech Stack
+
+**Frontend:**
+- React 18 + TypeScript
+- Vite
+- Tailwind CSS
+- React Big Calendar
+- Lucide React icons
+- Axios
+
+**Backend:**
+- Express.js + Node.js
+- Node-iCal parser
+- Date-fns
+- CORS
+
+### Quick Start
+
+```bash
+# Clone repository
+git clone https://github.com/fracabu/overbooking-shield-tool.git
+cd overbooking-shield-tool
+
+# Install dependencies
+npm install
+
+# Terminal 1: Start backend (port 5005)
+npm run dev:server
+
+# Terminal 2: Start frontend
+npm run dev
+```
+
+### Demo Access
+
+- **Username**: `demo`
+- **Password**: `demo123`
+
+### How to Use
+
+1. **Login** - Access with demo credentials
+2. **Add Calendars** - Enter iCal URLs from your booking platforms
+3. **Check Overlaps** - Click "Controlla Sovrapposizioni"
+4. **Review Results** - View conflict alerts and calendar visualization
+
+### Platform Colors
+
+| Platform | Color |
+|----------|-------|
+| Airbnb | Red (#FF5A5F) |
+| Booking.com | Blue (#003580) |
+| Personal Sites | Green (#10B981) |
+
+### Project Structure
+
+```
+overbooking-shield-tool/
+├── src/
+│   ├── App.tsx
+│   ├── components/
+│   │   └── CalendarView.tsx
+│   ├── main.tsx
+│   └── index.css
+└── server.js
+```
+
+### Commands
+
+```bash
+npm run dev         # Start frontend dev server
+npm run dev:server  # Start backend server
+npm run build       # Production build
+npm run lint        # Code linting
+```
+
+### License
+
+MIT License - Defensive security tool for personal and business use.
+
+---
+
+## Italiano
+
+### Panoramica
+
+Overbooking Shield e un'applicazione web progettata per aiutare host e gestori di proprieta a prevenire overbooking analizzando i calendari iCal da diverse piattaforme (Airbnb, Booking.com, siti personali) e identificando conflitti di prenotazione in tempo reale.
+
+### Funzionalita Principali
+
+- **100% Privacy** - Dati calendario elaborati localmente, zero invio a server esterni
+- **Supporto Multi-Piattaforma** - Calendari Airbnb, Booking.com e siti personali
+- **Auto-Rilevamento** - Identifica automaticamente la piattaforma dall'URL
+- **Vista Calendario Avanzata** - Calendario interattivo con viste mese, settimana e agenda
+- **Alerting Real-Time** - Notifiche immediate sui conflitti rilevati
+- **Modalita Scura/Chiara** - Toggle tema con persistenza localStorage
+- **Localizzazione Italiana** - Interfaccia completamente in italiano
+
+### Stack Tecnologico
+
+**Frontend:**
+- React 18 + TypeScript
+- Vite
+- Tailwind CSS
+- React Big Calendar
+- Lucide React icons
+- Axios
+
+**Backend:**
+- Express.js + Node.js
+- Parser Node-iCal
+- Date-fns
+- CORS
+
+### Avvio Rapido
+
+```bash
+# Clona repository
+git clone https://github.com/fracabu/overbooking-shield-tool.git
+cd overbooking-shield-tool
+
+# Installa dipendenze
+npm install
+
+# Terminale 1: Avvia backend (porta 5005)
+npm run dev:server
+
+# Terminale 2: Avvia frontend
+npm run dev
+```
+
+### Accesso Demo
+
+- **Username**: `demo`
+- **Password**: `demo123`
+
+### Come Usare
+
+1. **Login** - Accedi con credenziali demo
+2. **Aggiungi Calendari** - Inserisci URL iCal dalle tue piattaforme di prenotazione
+3. **Controlla Sovrapposizioni** - Clicca "Controlla Sovrapposizioni"
+4. **Analizza Risultati** - Visualizza alert conflitti e calendario
+
+### Colori Piattaforme
+
+| Piattaforma | Colore |
+|-------------|--------|
+| Airbnb | Rosso (#FF5A5F) |
+| Booking.com | Blu (#003580) |
+| Siti Personali | Verde (#10B981) |
+
+### Struttura Progetto
+
+```
+overbooking-shield-tool/
+├── src/
+│   ├── App.tsx
+│   ├── components/
+│   │   └── CalendarView.tsx
+│   ├── main.tsx
+│   └── index.css
+└── server.js
+```
+
+### Comandi
+
+```bash
+npm run dev         # Avvia server dev frontend
+npm run dev:server  # Avvia server backend
+npm run build       # Build produzione
+npm run lint        # Linting codice
+```
+
+### Licenza
+
+MIT License - Strumento di sicurezza difensiva per uso personale e aziendale.
