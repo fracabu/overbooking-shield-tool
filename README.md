@@ -1,71 +1,39 @@
-# Overbooking Shield
+<h1 align="center">Overbooking Shield</h1>
+<h3 align="center">Detect booking overlaps across multiple channels</h3>
 
-**Defensive security tool for detecting booking overlaps across multiple channels**
+<p align="center">
+  <em>Defensive security tool for vacation rental hosts - 100% local processing</em>
+</p>
 
-[English](#english) | [Italiano](#italiano)
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/Privacy-100%25_Local-green?style=flat-square" alt="Privacy" />
+</p>
+
+<p align="center">
+  :gb: <a href="#english">English</a> | :it: <a href="#italiano">Italiano</a>
+</p>
 
 ---
 
-## English
+<a name="english"></a>
+## :gb: English
 
 ### Overview
 
-Overbooking Shield is a web application designed to help hosts and property managers prevent overbooking by analyzing iCal calendars from various platforms (Airbnb, Booking.com, personal websites) and identifying booking conflicts in real-time.
+Overbooking Shield helps hosts and property managers prevent overbooking by analyzing iCal calendars from Airbnb, Booking.com, and personal websites, identifying booking conflicts in real-time.
 
-### Key Features
+### Features
 
-- **100% Privacy** - Calendar data processed locally, zero data sent to external servers
-- **Multi-Platform Support** - Airbnb, Booking.com, and personal website calendars
-- **Auto-Detection** - Automatically identifies platform from URL
-- **Advanced Calendar View** - Interactive calendar with month, week, and agenda views
-- **Real-Time Alerting** - Immediate notifications on detected conflicts
-- **Dark/Light Mode** - Theme toggle with localStorage persistence
-- **Italian Localization** - Full Italian interface support
-
-### Tech Stack
-
-**Frontend:**
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- React Big Calendar
-- Lucide React icons
-- Axios
-
-**Backend:**
-- Express.js + Node.js
-- Node-iCal parser
-- Date-fns
-- CORS
-
-### Quick Start
-
-```bash
-# Clone repository
-git clone https://github.com/fracabu/overbooking-shield-tool.git
-cd overbooking-shield-tool
-
-# Install dependencies
-npm install
-
-# Terminal 1: Start backend (port 5005)
-npm run dev:server
-
-# Terminal 2: Start frontend
-npm run dev
-```
-
-### Demo Access
-
-- **Username**: `demo`
-- **Password**: `demo123`
-
-### How to Use
-
-1. **Login** - Access with demo credentials
-2. **Add Calendars** - Enter iCal URLs from your booking platforms
-3. **Check Overlaps** - Click "Controlla Sovrapposizioni"
-4. **Review Results** - View conflict alerts and calendar visualization
+- **100% Privacy** - Data processed locally, zero external servers
+- **Multi-Platform** - Airbnb, Booking.com, personal websites
+- **Auto-Detection** - Identifies platform from URL automatically
+- **Advanced Calendar** - Interactive month, week, and agenda views
+- **Real-Time Alerts** - Immediate conflict notifications
+- **Dark/Light Mode** - Theme toggle with persistence
+- **Italian Localization** - Full Italian interface
 
 ### Platform Colors
 
@@ -73,96 +41,50 @@ npm run dev
 |----------|-------|
 | Airbnb | Red (#FF5A5F) |
 | Booking.com | Blue (#003580) |
-| Personal Sites | Green (#10B981) |
+| Personal | Green (#10B981) |
 
-### Project Structure
+### Quick Start
 
+```bash
+git clone https://github.com/fracabu/overbooking-shield-tool.git
+cd overbooking-shield-tool
+npm install
+
+# Terminal 1: Backend (port 5005)
+npm run dev:server
+
+# Terminal 2: Frontend
+npm run dev
 ```
-overbooking-shield-tool/
-├── src/
-│   ├── App.tsx
-│   ├── components/
-│   │   └── CalendarView.tsx
-│   ├── main.tsx
-│   └── index.css
-└── server.js
-```
+
+**Demo Access:** `demo` / `demo123`
 
 ### Commands
 
 ```bash
-npm run dev         # Start frontend dev server
-npm run dev:server  # Start backend server
+npm run dev         # Frontend dev server
+npm run dev:server  # Backend server
 npm run build       # Production build
-npm run lint        # Code linting
 ```
-
-### License
-
-MIT License - Defensive security tool for personal and business use.
 
 ---
 
-## Italiano
+<a name="italiano"></a>
+## :it: Italiano
 
 ### Panoramica
 
-Overbooking Shield e un'applicazione web progettata per aiutare host e gestori di proprieta a prevenire overbooking analizzando i calendari iCal da diverse piattaforme (Airbnb, Booking.com, siti personali) e identificando conflitti di prenotazione in tempo reale.
+Overbooking Shield aiuta host e gestori di proprieta a prevenire overbooking analizzando calendari iCal da Airbnb, Booking.com e siti personali, identificando conflitti di prenotazione in tempo reale.
 
-### Funzionalita Principali
+### Funzionalita
 
-- **100% Privacy** - Dati calendario elaborati localmente, zero invio a server esterni
-- **Supporto Multi-Piattaforma** - Calendari Airbnb, Booking.com e siti personali
-- **Auto-Rilevamento** - Identifica automaticamente la piattaforma dall'URL
-- **Vista Calendario Avanzata** - Calendario interattivo con viste mese, settimana e agenda
-- **Alerting Real-Time** - Notifiche immediate sui conflitti rilevati
-- **Modalita Scura/Chiara** - Toggle tema con persistenza localStorage
-- **Localizzazione Italiana** - Interfaccia completamente in italiano
-
-### Stack Tecnologico
-
-**Frontend:**
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- React Big Calendar
-- Lucide React icons
-- Axios
-
-**Backend:**
-- Express.js + Node.js
-- Parser Node-iCal
-- Date-fns
-- CORS
-
-### Avvio Rapido
-
-```bash
-# Clona repository
-git clone https://github.com/fracabu/overbooking-shield-tool.git
-cd overbooking-shield-tool
-
-# Installa dipendenze
-npm install
-
-# Terminale 1: Avvia backend (porta 5005)
-npm run dev:server
-
-# Terminale 2: Avvia frontend
-npm run dev
-```
-
-### Accesso Demo
-
-- **Username**: `demo`
-- **Password**: `demo123`
-
-### Come Usare
-
-1. **Login** - Accedi con credenziali demo
-2. **Aggiungi Calendari** - Inserisci URL iCal dalle tue piattaforme di prenotazione
-3. **Controlla Sovrapposizioni** - Clicca "Controlla Sovrapposizioni"
-4. **Analizza Risultati** - Visualizza alert conflitti e calendario
+- **100% Privacy** - Dati elaborati localmente, zero server esterni
+- **Multi-Piattaforma** - Airbnb, Booking.com, siti personali
+- **Auto-Rilevamento** - Identifica piattaforma dall'URL automaticamente
+- **Calendario Avanzato** - Viste interattive mese, settimana, agenda
+- **Alert Real-Time** - Notifiche immediate sui conflitti
+- **Modalita Scura/Chiara** - Toggle tema con persistenza
+- **Localizzazione Italiana** - Interfaccia completa in italiano
 
 ### Colori Piattaforme
 
@@ -170,30 +92,46 @@ npm run dev
 |-------------|--------|
 | Airbnb | Rosso (#FF5A5F) |
 | Booking.com | Blu (#003580) |
-| Siti Personali | Verde (#10B981) |
+| Personali | Verde (#10B981) |
 
-### Struttura Progetto
+### Avvio Rapido
 
+```bash
+git clone https://github.com/fracabu/overbooking-shield-tool.git
+cd overbooking-shield-tool
+npm install
+
+# Terminale 1: Backend (porta 5005)
+npm run dev:server
+
+# Terminale 2: Frontend
+npm run dev
 ```
-overbooking-shield-tool/
-├── src/
-│   ├── App.tsx
-│   ├── components/
-│   │   └── CalendarView.tsx
-│   ├── main.tsx
-│   └── index.css
-└── server.js
-```
+
+**Accesso Demo:** `demo` / `demo123`
 
 ### Comandi
 
 ```bash
-npm run dev         # Avvia server dev frontend
-npm run dev:server  # Avvia server backend
+npm run dev         # Server dev frontend
+npm run dev:server  # Server backend
 npm run build       # Build produzione
-npm run lint        # Linting codice
 ```
 
-### Licenza
+---
 
-MIT License - Strumento di sicurezza difensiva per uso personale e aziendale.
+## Requirements
+
+- Node.js >= 20
+
+## License
+
+MIT - Defensive security tool for personal and business use.
+
+---
+
+<p align="center">
+  <a href="https://github.com/fracabu">
+    <img src="https://img.shields.io/badge/Made_by-fracabu-8B5CF6?style=flat-square" alt="Made by fracabu" />
+  </a>
+</p>
